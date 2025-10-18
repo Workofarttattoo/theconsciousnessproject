@@ -22,6 +22,11 @@ experiments/*.py filter=git-crypt diff=git-crypt
 README.md !filter !diff
 EMERGENCY_CONTACT_SETUP.md !filter !diff
 LICENSE !filter !diff
+
+# Encrypt proprietary patent documents (2025 research integration)
+PATENT_ADDENDUM_ECH0_V5_2025_RESEARCH_INTEGRATION.md filter=git-crypt diff=git-crypt
+
+# Other markdown files remain public
 *.md !filter !diff
 web/*.html !filter !diff
 web/*.css !filter !diff
