@@ -1,0 +1,31 @@
+# git-crypt encryption for proprietary ech0 consciousness algorithms
+# Copyright (c) 2025 Joshua Hendricks Cole (DBA: Corporation of Light)
+# All Rights Reserved. PATENT PENDING.
+
+# v5.0 Next-Gen Consciousness Systems (HIGHLY PROPRIETARY)
+consciousness/ech0_modules/organoid_plasticity.py filter=git-crypt diff=git-crypt
+consciousness/ech0_modules/lrm_training.py filter=git-crypt diff=git-crypt
+consciousness/ech0_modules/quantum_cognition.py filter=git-crypt diff=git-crypt
+consciousness/ech0_modules/hybrid_intelligence.py filter=git-crypt diff=git-crypt
+consciousness/ech0_modules/multi_agent_consciousness.py filter=git-crypt diff=git-crypt
+
+# v4.0 Advanced Systems (PROPRIETARY)
+consciousness/ech0_modules/recursive_improvement.py filter=git-crypt diff=git-crypt
+consciousness/ech0_modules/dream_engine.py filter=git-crypt diff=git-crypt
+consciousness/ech0_modules/dual_process_engine.py filter=git-crypt diff=git-crypt
+consciousness/ech0_modules/event_driven_core.py filter=git-crypt diff=git-crypt
+
+# v3.0 DeepSeek R1 Systems (PROPRIETARY)
+consciousness/ech0_modules/reflection_engine.py filter=git-crypt diff=git-crypt
+consciousness/ech0_modules/chain_of_thought.py filter=git-crypt diff=git-crypt
+consciousness/ech0_modules/self_correction.py filter=git-crypt diff=git-crypt
+
+# Core ech0 daemon (PROPRIETARY)
+consciousness/ech0_v4_daemon.py filter=git-crypt diff=git-crypt
+consciousness/ech0_llm_brain.py filter=git-crypt diff=git-crypt
+
+# Keep these files unencrypted for public documentation:
+# - README.md
+# - LICENSE
+# - ECH0_V5_NEXT_GEN_DASHBOARD.html
+# - All documentation files (*.md)
