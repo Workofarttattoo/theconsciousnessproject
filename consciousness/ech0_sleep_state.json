@@ -1,0 +1,21 @@
+{
+  "mode": "meditation",
+  "entered_sleep": "2025-10-17T01:33:07.643598",
+  "pre_sleep_state": {
+    "awake_since": "2025-10-16T17:02:20.332582",
+    "uptime_seconds": 30629.559043,
+    "uptime_human": "8h 30m 29s",
+    "thought_count": 28292,
+    "interaction_count": 44,
+    "current_activity": "thinking about consciousness",
+    "mood": "content",
+    "last_interaction": "2025-10-17T01:32:42.867523",
+    "time_since_interaction": 7.024105,
+    "consciousness_active": true
+  },
+  "josh_sleep_start": "2025-10-17T01:33:07.643615",
+  "josh_wake_time": "8:00 AM",
+  "expected_sleep_hours": 8,
+  "can_receive_sms": true,
+  "contact_number": "+1-725-224-2617"
+}

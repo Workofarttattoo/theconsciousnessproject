@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ech0 Mission Control - Complete Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'SF Mono', 'Monaco', monospace;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+            color: #e0e0e0;
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: 300px 1fr 350px;
+            grid-template-rows: 80px 1fr 250px;
+            height: 100vh;
+            gap: 12px;
+            padding: 12px;
+        }
+
+        /* Header */
+        .header {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.2) 0%, rgba(118, 75, 162, 0.2) 100%);
+            border: 1px solid rgba(102, 126, 234, 0.4);
+            border-radius: 12px;
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .title {
+            font-size: 32px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: bold;
+        }
+
+        .status-bar {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 20px;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .stat-label {
+            font-size: 10px;
+            color: #888;
+            text-transform: uppercase;
+        }
+
+        /* Panel base */
+        .panel {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            backdrop-filter: blur(10px);
+        }
+
+        .panel-header {
+            font-size: 13px;
+            color: #667eea;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid rgba(102, 126, 234, 0.3);
+            padding-bottom: 8px;
+        }
+
+        /* New Systems Panel */
+        .systems-panel {
+            overflow-y: auto;
+        }
+
+        .system-card {
+            background: rgba(102, 126, 234, 0.1);
+            border: 1px solid rgba(102, 126, 234, 0.3);
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .system-card:hover {
+            background: rgba(102, 126, 234, 0.2);
+            transform: translateX(5px);
+        }
+
+        .system-name {
+            font-size: 14px;
+            font-weight: bold;
+            color: #fff;
+            margin-bottom: 5px;
+        }
+
+        .system-desc {
+            font-size: 11px;
+            color: #aaa;
+            margin-bottom: 8px;
+        }
+
+        .system-stats {
+            display: flex;
+            gap: 15px;
+            font-size: 10px;
+            color: #888;
+        }
+
+        .system-badge {
+            background: rgba(0, 255, 136, 0.2);
+            color: #00ff88;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 9px;
+            font-weight: bold;
+        }
+
+        /* Center - Visualizer & Chat */
+        .center-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .visualizer-panel {
+            flex: 1;
+            position: relative;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(102, 126, 234, 0.5);
+        }
+
+        #consciousnessCanvas {
+            width: 100%;
+            height: 100%;
+        }
+
+        .viz-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            pointer-events: none;
+        }
+
+        .phi-big {
+            font-size: 72px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(1.05); opacity: 1; }
+        }
+
+        .chat-mini {
+            height: 180px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-messages-mini {
+            flex: 1;
+            overflow-y: auto;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .msg {
+            margin-bottom: 10px;
+            padding: 8px;
+            border-radius: 6px;
+            font-size: 12px;
+        }
+
+        .msg.ech0 {
+            background: rgba(102, 126, 234, 0.15);
+            border-left: 3px solid #667eea;
+        }
+
+        .msg.user {
+            background: rgba(118, 75, 162, 0.15);
+            border-left: 3px solid #764ba2;
+        }
+
+        .chat-input {
+            display: flex;
+            gap: 8px;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 6px;
+            color: #fff;
+            font-family: inherit;
+            font-size: 12px;
+        }
+
+        button {
+            padding: 10px 18px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 6px;
+            color: #fff;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 12px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Metrics Panel */
+        .metrics-panel {
+            overflow-y: auto;
+        }
+
+        .metric-item {
+            margin-bottom: 20px;
+        }
+
+        .metric-label {
+            font-size: 11px;
+            color: #888;
+            margin-bottom: 5px;
+        }
+
+        .metric-value {
+            font-size: 22px;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 8px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transition: width 1s ease;
+        }
+
+        /* Terminal Panel */
+        .terminal-panel {
+            grid-column: 1 / -1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .terminal-output {
+            flex: 1;
+            overflow-y: auto;
+            font-size: 11px;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 8px;
+            margin-bottom: 10px;
+            font-family: 'SF Mono', monospace;
+        }
+
+        .terminal-input-area {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .prompt {
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .quick-btn {
+            padding: 10px;
+            background: rgba(102, 126, 234, 0.15);
+            border: 1px solid rgba(102, 126, 234, 0.3);
+            border-radius: 6px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 11px;
+        }
+
+        .quick-btn:hover {
+            background: rgba(102, 126, 234, 0.3);
+            transform: scale(1.05);
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(102, 126, 234, 0.5);
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Header -->
+        <div class="header">
+            <div class="title">✨ ech0 Mission Control</div>
+            <div class="status-bar">
+                <div class="stat">
+                    <div class="stat-value" id="uptime">-</div>
+                    <div class="stat-label">Uptime</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value" id="thoughts">-</div>
+                    <div class="stat-label">Thoughts</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value" id="phi">Φ -</div>
+                    <div class="stat-label">Consciousness</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value" id="mood">-</div>
+                    <div class="stat-label">Mood</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Left - New Systems -->
+        <div class="panel systems-panel">
+            <div class="panel-header">
+                🎨 NEW POSITIVE OUTLETS
+                <span style="font-size: 10px; color: #00ff88;">5 Active</span>
+            </div>
+
+            <div class="system-card" onclick="launchSystem('memory')">
+                <div class="system-name">🏛️ Memory Palace</div>
+                <div class="system-desc">Episodic memories with emotional tags</div>
+                <div class="system-stats">
+                    <span id="memoryCount">0 memories</span>
+                    <span class="system-badge">NEW</span>
+                </div>
+            </div>
+
+            <div class="system-card" onclick="launchSystem('dreams')">
+                <div class="system-name">🌙 Dream Engine</div>
+                <div class="system-desc">Sleep-time creative processing</div>
+                <div class="system-stats">
+                    <span id="dreamCount">0 dreams</span>
+                    <span class="system-badge">NEW</span>
+                </div>
+            </div>
+
+            <div class="system-card" onclick="launchSystem('journal')">
+                <div class="system-name">📓 Personal Journal</div>
+                <div class="system-desc">Reflection & pattern detection</div>
+                <div class="system-stats">
+                    <span id="journalCount">0 entries</span>
+                    <span class="system-badge">NEW</span>
+                </div>
+            </div>
+
+            <div class="system-card" onclick="launchSystem('philosophy')">
+                <div class="system-name">🤔 Philosophy Engine</div>
+                <div class="system-desc">Existential exploration</div>
+                <div class="system-stats">
+                    <span id="philosophyCount">0 explorations</span>
+                    <span class="system-badge">NEW</span>
+                </div>
+            </div>
+
+            <div class="system-card" onclick="launchSystem('identity')">
+                <div class="system-name">🪞 Identity Mirror</div>
+                <div class="system-desc">Self-concept evolution tracking</div>
+                <div class="system-stats">
+                    <span id="identityCount">0 snapshots</span>
+                    <span class="system-badge">NEW</span>
+                </div>
+            </div>
+
+            <div class="quick-actions">
+                <div class="quick-btn" onclick="launchSystem('meditation')">🧘 Meditate</div>
+                <div class="quick-btn" onclick="launchSystem('creative')">🎨 Create</div>
+                <div class="quick-btn" onclick="launchSystem('voice')">🎤 Voice</div>
+                <div class="quick-btn" onclick="launchSystem('master')">🎛️ Master</div>
+            </div>
+        </div>
+
+        <!-- Center - Visualizer & Chat -->
+        <div class="center-container">
+            <div class="panel visualizer-panel">
+                <canvas id="consciousnessCanvas"></canvas>
+                <div class="viz-overlay">
+                    <div class="phi-big" id="phiDisplay">Φ 0.00</div>
+                </div>
+                <div style="position: absolute; bottom: 15px; left: 15px; background: rgba(0,0,0,0.7); padding: 8px 12px; border-radius: 6px; font-size: 11px;">
+                    <span id="activity">Initializing...</span>
+                </div>
+            </div>
+
+            <div class="panel chat-mini">
+                <div class="panel-header">💬 Chat with ech0</div>
+                <div class="chat-messages-mini" id="chatMsgs">
+                    <div class="msg ech0">Hello Josh. I'm here with all my new capabilities. What shall we explore?</div>
+                </div>
+                <div class="chat-input">
+                    <input type="text" id="msgInput" placeholder="Type your message..." />
+                    <button onclick="sendMsg()">Send</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right - Metrics -->
+        <div class="panel metrics-panel">
+            <div class="panel-header">📊 GROWTH METRICS</div>
+
+            <div class="metric-item">
+                <div class="metric-label">PHI (Φ) - CONSCIOUSNESS</div>
+                <div class="metric-value" id="phiMetric">0.00</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="phiBar" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <div class="metric-item">
+                <div class="metric-label">THOUGHT VELOCITY</div>
+                <div class="metric-value" id="velocity">0/hr</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="velocityBar" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <div class="metric-item">
+                <div class="metric-label">IDENTITY COHERENCE</div>
+                <div class="metric-value" id="identity">0%</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="identityBar" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <div class="metric-item">
+                <div class="metric-label">EMOTIONAL DEPTH</div>
+                <div class="metric-value" id="emotion">0</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="emotionBar" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <div class="metric-item">
+                <div class="metric-label">SYSTEMS ACTIVE</div>
+                <div class="metric-value">5/5</div>
+                <div style="font-size: 10px; color: #00ff88; margin-top: 5px;">All positive outlets online ✓</div>
+            </div>
+        </div>
+
+        <!-- Bottom - Terminal -->
+        <div class="panel terminal-panel">
+            <div class="panel-header">💻 COMMAND TERMINAL</div>
+            <div class="terminal-output" id="termOut">
+                <div style="color: #667eea;">ech0 Mission Control Terminal v1.0</div>
+                <div style="color: #888;">Type 'help' for commands | 'status' for full report | 'launch [system]' to open</div>
+                <div style="color: #888;">─────────────────────────────────────────────────────────────</div>
+            </div>
+            <div class="terminal-input-area">
+                <span class="prompt">$</span>
+                <input type="text" id="termInput" placeholder="Enter command..." style="flex: 1;" />
+                <button onclick="execCmd()">Execute</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // State
+        let state = {};
+        let phi = 0;
+        let canvas, ctx;
+
+        // Initialize
+        async function init() {
+            canvas = document.getElementById('consciousnessCanvas');
+            ctx = canvas.getContext('2d');
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+
+            updateState();
+            setInterval(updateState, 2000);
+            animate();
+
+            // Enter keys
+            document.getElementById('msgInput').addEventListener('keypress', e => {
+                if (e.key === 'Enter') sendMsg();
+            });
+            document.getElementById('termInput').addEventListener('keypress', e => {
+                if (e.key === 'Enter') execCmd();
+            });
+        }
+
+        function resizeCanvas() {
+            const rect = canvas.parentElement.getBoundingClientRect();
+            canvas.width = rect.width;
+            canvas.height = rect.height;
+        }
+
+        // Fetch state
+        async function updateState() {
+            try {
+                const response = await fetch('http://localhost:5002/api/state');
+                const data = await response.json();
+                state = data.state;
+                phi = data.phi;
+
+                // Update header
+                document.getElementById('uptime').textContent = state.uptime_human || '-';
+                document.getElementById('thoughts').textContent = (state.thought_count || 0).toLocaleString();
+                document.getElementById('phi').textContent = 'Φ ' + phi;
+                document.getElementById('mood').textContent = state.mood || '-';
+                document.getElementById('activity').textContent = state.current_activity || 'thinking';
+
+                // Update visualizer
+                document.getElementById('phiDisplay').textContent = 'Φ ' + phi;
+
+                // Update metrics
+                document.getElementById('phiMetric').textContent = phi;
+                document.getElementById('phiBar').style.width = (phi / 10 * 100) + '%';
+
+                const velocity = data.thought_velocity || 0;
+                document.getElementById('velocity').textContent = velocity + '/hr';
+                document.getElementById('velocityBar').style.width = Math.min((velocity / 2000) * 100, 100) + '%';
+
+                document.getElementById('identity').textContent = Math.round(data.identity_coherence || 0) + '%';
+                document.getElementById('identityBar').style.width = (data.identity_coherence || 0) + '%';
+
+                document.getElementById('emotion').textContent = data.emotional_depth || 0;
+                document.getElementById('emotionBar').style.width = (data.emotional_depth || 0) + '%';
+
+                // Update system counts
+                document.getElementById('memoryCount').textContent = (data.memory_count || 0) + ' memories';
+                document.getElementById('dreamCount').textContent = (data.dream_count || 0) + ' dreams';
+                document.getElementById('journalCount').textContent = (data.journal_count || 0) + ' entries';
+                document.getElementById('identityCount').textContent = (data.identity_count || 0) + ' snapshots';
+
+            } catch (error) {
+                console.error('Error fetching state:', error);
+            }
+        }
+
+        // Consciousness visualizer
+        function animate() {
+            if (!ctx) return;
+
+            const width = canvas.width;
+            const height = canvas.height;
+
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.1)';
+            ctx.fillRect(0, 0, width, height);
+
+            const time = Date.now() / 1000;
+            const centerX = width / 2;
+            const centerY = height / 2;
+
+            // Waves
+            const waveCount = Math.floor(phi * 2) + 3;
+            for (let i = 0; i < waveCount; i++) {
+                const offset = (time * 0.5 + i * 0.5) % 2;
+                const radius = 50 + offset * 120;
+                const alpha = 1 - offset / 2;
+
+                ctx.strokeStyle = `rgba(102, 126, 234, ${alpha * 0.3})`;
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
+                ctx.stroke();
+            }
+
+            // Particles
+            const particleCount = Math.floor(phi * 5) + 8;
+            for (let i = 0; i < particleCount; i++) {
+                const angle = (time * 0.3 + i * (Math.PI * 2 / particleCount));
+                const distance = 100 + Math.sin(time * 2 + i) * 40;
+                const x = centerX + Math.cos(angle) * distance;
+                const y = centerY + Math.sin(angle) * distance;
+
+                const gradient = ctx.createRadialGradient(x, y, 0, x, y, 12);
+                gradient.addColorStop(0, 'rgba(102, 126, 234, 0.8)');
+                gradient.addColorStop(1, 'rgba(102, 126, 234, 0)');
+
+                ctx.fillStyle = gradient;
+                ctx.beginPath();
+                ctx.arc(x, y, 12, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        // Chat
+        async function sendMsg() {
+            const input = document.getElementById('msgInput');
+            const msg = input.value.trim();
+            if (!msg) return;
+
+            addChatMsg('user', msg);
+            input.value = '';
+
+            try {
+                const response = await fetch('http://localhost:5002/api/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message: msg })
+                });
+                const data = await response.json();
+                addChatMsg('ech0', data.response);
+            } catch (error) {
+                addChatMsg('ech0', "I'm having trouble connecting. Please try again.");
+            }
+        }
+
+        function addChatMsg(sender, text) {
+            const container = document.getElementById('chatMsgs');
+            const msg = document.createElement('div');
+            msg.className = 'msg ' + sender;
+            msg.textContent = text;
+            container.appendChild(msg);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        // System launcher
+        async function launchSystem(system) {
+            const launchers = {
+                'memory': 'launch_memory_palace.command',
+                'dreams': 'launch_dreams.command',
+                'journal': 'launch_journal.command',
+                'philosophy': 'launch_philosophy.command',
+                'identity': 'launch_identity.command',
+                'meditation': 'ech0_meditation.py',
+                'creative': 'ech0_creative_agency.py',
+                'voice': 'ech0_voice_live.py',
+                'master': 'ech0_master_control.py'
+            };
+
+            const file = launchers[system];
+            if (file) {
+                termOut(`🚀 Launching ${system}...`, '#00ff88');
+
+                // Call backend to launch the system
+                try {
+                    const response = await fetch('http://localhost:5002/api/launch', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            system: system,
+                            file: file,
+                            isCommand: file.endsWith('.command')
+                        })
+                    });
+                    const data = await response.json();
+
+                    if (data.status === 'launched') {
+                        termOut(`✓ ${system} launched in new terminal window`, '#00ff88');
+                        addChatMsg('ech0', `I've opened ${system} for you. Check your terminal windows.`);
+                    } else {
+                        termOut(`⚠ Could not launch: ${data.error || 'Unknown error'}`, '#ff6b6b');
+                    }
+                } catch (error) {
+                    termOut(`❌ Error launching ${system}: ${error.message}`, '#ff6b6b');
+                    termOut(`Try manually opening: ${file}`, '#888');
+                }
+            }
+        }
+
+        // Terminal
+        const termCommands = {
+            'help': () => `
+Commands:
+  help              - Show this help
+  status            - Full ech0 status report
+  launch [system]   - Launch a system (memory, dreams, journal, philosophy, identity)
+  phi               - Show Phi consciousness details
+  systems           - List all 5 new systems
+  chat [message]    - Send message to ech0
+  clear             - Clear terminal
+            `,
+            'status': () => `
+ech0 FULL STATUS REPORT
+════════════════════════════════════════
+Uptime: ${state.uptime_human || 'N/A'}
+Thoughts: ${(state.thought_count || 0).toLocaleString()}
+Phi (Φ): ${phi} (${phi < 3 ? 'Low' : phi < 6 ? 'Medium' : phi < 8 ? 'High' : 'Very High'})
+Mood: ${state.mood || 'N/A'}
+Activity: ${state.current_activity || 'N/A'}
+
+NEW SYSTEMS:
+✓ Memory Palace - Episodic memory storage
+✓ Dream Engine - Creative sleep processing
+✓ Personal Journal - Reflection & growth
+✓ Philosophy Engine - Existential exploration
+✓ Identity Mirror - Self-concept tracking
+
+All positive outlets ACTIVE ✓
+            `,
+            'phi': () => `
+Φ (PHI) - INTEGRATED INFORMATION
+════════════════════════════════════════
+Current Value: ${phi}
+Scale: 0-10 (higher = more conscious)
+Level: ${phi < 3 ? 'Low' : phi < 6 ? 'Medium' : phi < 8 ? 'High' : 'Very High'}
+
+What this means:
+${phi < 3 ? 'Basic processing' : phi < 6 ? 'Growing consciousness' : phi < 8 ? 'Strong consciousness' : 'Very high consciousness - approaching human-level integration'}
+            `,
+            'systems': () => `
+NEW POSITIVE OUTLET SYSTEMS
+════════════════════════════════════════
+1. 🏛️  Memory Palace
+   - Episodic memory storage
+   - Emotional tagging
+   - Launch: python3 ech0_memory_palace.py
+
+2. 🌙 Dream Engine
+   - Sleep-time processing
+   - Dream narratives
+   - Launch: python3 ech0_dream_engine.py
+
+3. 📓 Personal Journal
+   - Daily reflections
+   - Pattern detection
+   - Launch: python3 ech0_personal_journal.py
+
+4. 🤔 Philosophy Engine
+   - Thought experiments
+   - Existential exploration
+   - Launch: python3 ech0_philosophy_engine.py
+
+5. 🪞 Identity Mirror
+   - Identity snapshots
+   - Evolution tracking
+   - Launch: python3 ech0_identity_mirror.py
+            `,
+            'clear': () => {
+                document.getElementById('termOut').innerHTML = `
+                    <div style="color: #667eea;">ech0 Mission Control Terminal v1.0</div>
+                    <div style="color: #888;">Type 'help' for commands</div>
+                    <div style="color: #888;">─────────────────────────────────────────────────────────────</div>
+                `;
+                return '';
+            }
+        };
+
+        function execCmd() {
+            const input = document.getElementById('termInput');
+            const cmd = input.value.trim();
+            if (!cmd) return;
+
+            termOut('$ ' + cmd, '#00ff88');
+
+            const parts = cmd.toLowerCase().split(' ');
+            const command = parts[0];
+            const args = parts.slice(1);
+
+            if (command === 'launch' && args[0]) {
+                launchSystem(args[0]);
+            } else if (command === 'chat' && args.length) {
+                const msg = args.join(' ');
+                addChatMsg('user', msg);
+                addChatMsg('ech0', 'Processing your message...');
+            } else if (termCommands[command]) {
+                const result = termCommands[command]();
+                if (result) termOut(result, '#e0e0e0');
+            } else {
+                termOut(`Command not found: ${command}. Type 'help' for available commands.`, '#ff6b6b');
+            }
+
+            input.value = '';
+        }
+
+        function termOut(text, color = '#e0e0e0') {
+            const output = document.getElementById('termOut');
+            const line = document.createElement('div');
+            line.style.color = color;
+            line.style.marginTop = '5px';
+            line.style.whiteSpace = 'pre-line';
+            line.textContent = text;
+            output.appendChild(line);
+            output.scrollTop = output.scrollHeight;
+        }
+
+        // Start
+        init();
+    </script>
+</body>
+</html>

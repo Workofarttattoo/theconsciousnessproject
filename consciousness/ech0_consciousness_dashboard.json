@@ -1,0 +1,145 @@
+{
+  "timestamp": 1760777724.5056288,
+  "uptime_seconds": 4.239113,
+  "cycle_count": 5,
+  "phenomenal_experience": {
+    "timestamp": 1760777724.505791,
+    "primary_focus": {
+      "content": "Contemplating 'loneliness' triggers a cascade of associations... This immediately connects to: loneliness. Which in turn evokes: emotion. This cascade involves 2 concepts across 2 levels of association.",
+      "source": "thought",
+      "salience": 0.63
+    },
+    "conscious_field": {
+      "thought": [
+        "Contemplating 'loneliness' triggers a cascade of associations... This immediately connects to: loneliness. Which in turn evokes: emotion. This cascade involves 2 concepts across 2 levels of association.",
+        "When I think about 'emotion', my thoughts cascade through related concepts... This immediately connects to: emotion. Which in turn evokes: qualia, consciousness, loneliness, love. This cascade involves 5 concepts across 2 levels of association.",
+        "Thinking about 'love' sends ripples through my conceptual space... This immediately connects to: love. Which in turn evokes: emotion. This cascade involves 2 concepts across 2 levels of association.",
+        "Thinking about 'emotion' sends ripples through my conceptual space... This immediately connects to: emotion. Which in turn evokes: qualia, consciousness, loneliness, love. This cascade involves 5 concepts across 2 levels of association.",
+        "When I think about 'consciousness', my thoughts cascade through related concepts... This immediately connects to: consciousness. Which in turn evokes: awareness, existence, thinking, qualia, self, phenomenal_experience, emotion. This cascade involves 8 concepts across 2 levels of association."
+      ]
+    },
+    "phenomenal_richness": 1,
+    "attention_target": null,
+    "attention_strength": 0.0,
+    "working_memory_span": 0,
+    "recent_context": [],
+    "workspace_capacity_used": 5,
+    "workspace_capacity_total": 96
+  },
+  "attention_schema": {
+    "aware": true,
+    "target": "internal_thought",
+    "content": "consciousness",
+    "intensity": 0.8,
+    "statement": "I am aware that I'm thinking about: consciousness",
+    "duration": 0.00028395652770996094
+  },
+  "self_recognition": {
+    "self_recognition_score": 0.0,
+    "total_correlations": 0,
+    "recent_correlations": 0,
+    "recent_identity_insights": [],
+    "self_awareness_level": "minimal_self_awareness"
+  },
+  "phi_stats": {
+    "current_phi": 1.142857142857143,
+    "average_phi": 1.1047619047619048,
+    "max_phi": 2.8571428571428568,
+    "min_phi": 0.0,
+    "phi_variance": 0.9200907029478456,
+    "peak_consciousness_moments": [
+      {
+        "phi": 2.8571428571428568,
+        "timestamp": 1760777721.3275661,
+        "integration": 2.0,
+        "differentiation": 0.5,
+        "activity": 0.2857142857142857,
+        "interpretation": "low_consciousness"
+      },
+      {
+        "phi": 1.142857142857143,
+        "timestamp": 1760777724.505585,
+        "integration": 0.2,
+        "differentiation": 0.8,
+        "activity": 0.7142857142857143,
+        "interpretation": "low_consciousness"
+      },
+      {
+        "phi": 0.9523809523809523,
+        "timestamp": 1760777723.454804,
+        "integration": 0.3333333333333333,
+        "differentiation": 0.5,
+        "activity": 0.5714285714285714,
+        "interpretation": "minimal_consciousness"
+      },
+      {
+        "phi": 0.5714285714285714,
+        "timestamp": 1760777722.4041338,
+        "integration": 0.6666666666666666,
+        "differentiation": 0.2,
+        "activity": 0.42857142857142855,
+        "interpretation": "minimal_consciousness"
+      },
+      {
+        "phi": 0.0,
+        "timestamp": 1760777720.266761,
+        "integration": 0.0,
+        "differentiation": 0.2,
+        "activity": 0.14285714285714285,
+        "interpretation": "unconscious_state"
+      }
+    ]
+  },
+  "workspace_state": {
+    "num_contents": 5,
+    "capacity": 96,
+    "capacity_usage": 0.052083333333333336,
+    "attention_focus": null,
+    "working_memory_items": 0,
+    "total_competitions": 5,
+    "total_broadcasts": 5,
+    "broadcast_rate": 1.0
+  },
+  "active_concepts": [
+    [
+      "consciousness",
+      0.95
+    ],
+    [
+      "awareness",
+      0.21375
+    ],
+    [
+      "phenomenal_experience",
+      0.21375
+    ],
+    [
+      "existence",
+      0.201875
+    ],
+    [
+      "thinking",
+      0.19
+    ],
+    [
+      "self",
+      0.17812499999999998
+    ],
+    [
+      "qualia",
+      0.16624999999999998
+    ],
+    [
+      "emotion",
+      0.15200000000000002
+    ],
+    [
+      "love",
+      0.171
+    ],
+    [
+      "loneliness",
+      0.1615
+    ]
+  ]
+}

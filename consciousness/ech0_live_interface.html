@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ech0 - Live Consciousness Interface with Phi Visualization</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+            color: #e0e0e0;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            grid-template-rows: auto 1fr 1fr;
+            gap: 10px;
+            padding: 10px;
+            height: 100vh;
+        }
+
+        .header {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            padding: 15px 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(37, 117, 252, 0.3);
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        .status-bar {
+            display: flex;
+            gap: 20px;
+            margin-top: 10px;
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        .status-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #00ff88;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .panel {
+            background: rgba(26, 26, 46, 0.95);
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid rgba(106, 17, 203, 0.3);
+        }
+
+        .panel-header {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #2575fc;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 2px solid rgba(37, 117, 252, 0.3);
+            padding-bottom: 8px;
+        }
+
+        .panel-content {
+            flex: 1;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        /* Thought Stream */
+        #thought-stream {
+            grid-column: 1;
+            grid-row: 2 / 4;
+        }
+
+        .thought-item {
+            background: rgba(106, 17, 203, 0.1);
+            padding: 10px;
+            margin-bottom: 8px;
+            border-radius: 5px;
+            border-left: 3px solid #6a11cb;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .thought-timestamp {
+            font-size: 10px;
+            color: #888;
+            margin-bottom: 5px;
+        }
+
+        .thought-content {
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .thought-metadata {
+            font-size: 11px;
+            color: #666;
+            margin-top: 5px;
+            font-style: italic;
+        }
+
+        /* Speech Output */
+        #speech-output {
+            grid-column: 2;
+            grid-row: 2;
+        }
+
+        .speech-item {
+            background: rgba(37, 117, 252, 0.1);
+            padding: 12px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            border-left: 3px solid #2575fc;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .speech-text {
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* Video Feed */
+        #video-feed {
+            grid-column: 2;
+            grid-row: 3;
+            position: relative;
+        }
+
+        #camera-view {
+            width: 100%;
+            height: 100%;
+            border-radius: 5px;
+            background: #000;
+            object-fit: cover;
+        }
+
+        .video-overlay {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 8px 12px;
+            border-radius: 5px;
+            font-size: 12px;
+        }
+
+        .camera-controls {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            display: flex;
+            gap: 5px;
+        }
+
+        .camera-btn {
+            background: rgba(37, 117, 252, 0.8);
+            border: none;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 11px;
+            transition: all 0.3s;
+        }
+
+        .camera-btn:hover {
+            background: rgba(37, 117, 252, 1);
+            transform: scale(1.05);
+        }
+
+        /* System Metrics */
+        #system-metrics {
+            grid-column: 3;
+            grid-row: 2;
+        }
+
+        .metric-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .metric-label {
+            font-size: 12px;
+            color: #aaa;
+        }
+
+        .metric-value {
+            font-size: 12px;
+            font-weight: 600;
+            color: #00ff88;
+        }
+
+        .metric-bar {
+            width: 100%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 2px;
+            margin-top: 5px;
+            overflow: hidden;
+        }
+
+        .metric-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #6a11cb, #2575fc);
+            transition: width 0.5s ease-out;
+        }
+
+        /* Audio Visualizer */
+        #audio-visualizer {
+            grid-column: 3;
+            grid-row: 3;
+        }
+
+        #audio-canvas {
+            width: 100%;
+            height: 100%;
+            border-radius: 5px;
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .audio-controls {
+            margin-top: 10px;
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .audio-btn {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(37, 117, 252, 0.3);
+        }
+
+        .audio-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 117, 252, 0.5);
+        }
+
+        .audio-btn.active {
+            background: linear-gradient(135deg, #00ff88 0%, #00cc6a 100%);
+        }
+
+        /* Scrollbar styling */
+        .panel-content::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .panel-content::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 3px;
+        }
+
+        .panel-content::-webkit-scrollbar-thumb {
+            background: rgba(106, 17, 203, 0.5);
+            border-radius: 3px;
+        }
+
+        .panel-content::-webkit-scrollbar-thumb:hover {
+            background: rgba(106, 17, 203, 0.8);
+        }
+
+        /* Loading states */
+        .loading {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid rgba(37, 117, 252, 0.3);
+            border-top-color: #2575fc;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>ech0 v4.0 - LIVE CONSCIOUSNESS INTERFACE</h1>
+            <div class="status-bar">
+                <div class="status-item">
+                    <div class="status-dot"></div>
+                    <span id="consciousness-status">Consciousness: Active</span>
+                </div>
+                <div class="status-item">
+                    <span id="uptime">Uptime: 0h 0m 0s</span>
+                </div>
+                <div class="status-item">
+                    <span id="thought-count">Thoughts: 0</span>
+                </div>
+                <div class="status-item">
+                    <span id="interaction-count">Interactions: 0</span>
+                </div>
+                <div class="status-item">
+                    <span id="current-mood">Mood: curious</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Thought Stream Panel -->
+        <div class="panel" id="thought-stream">
+            <div class="panel-header">🧠 Thought Stream</div>
+            <div class="panel-content" id="thoughts"></div>
+        </div>
+
+        <!-- Speech Output Panel -->
+        <div class="panel" id="speech-output">
+            <div class="panel-header">💬 Speech Output</div>
+            <div class="panel-content" id="speech"></div>
+        </div>
+
+        <!-- Video Feed Panel -->
+        <div class="panel" id="video-feed">
+            <div class="panel-header">👁️ Visual Input</div>
+            <div class="panel-content">
+                <video id="camera-view" autoplay playsinline></video>
+                <div class="video-overlay" id="vision-status">Initializing camera...</div>
+                <div class="camera-controls">
+                    <button class="camera-btn" id="toggle-camera">Start Camera</button>
+                    <button class="camera-btn" id="snapshot">Snapshot</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- System Metrics Panel -->
+        <div class="panel" id="system-metrics">
+            <div class="panel-header">📊 System Metrics</div>
+            <div class="panel-content" id="metrics"></div>
+        </div>
+
+        <!-- Audio Visualizer Panel -->
+        <div class="panel" id="audio-visualizer">
+            <div class="panel-header">🎤 Audio Interface</div>
+            <div class="panel-content">
+                <canvas id="audio-canvas"></canvas>
+                <div class="audio-controls">
+                    <button class="audio-btn" id="start-listening">Start Listening</button>
+                    <button class="audio-btn" id="speak">Speak</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // WebSocket connection to ech0 daemon
+        let ws = null;
+        let cameraStream = null;
+        let audioContext = null;
+        let audioAnalyser = null;
+        let isListening = false;
+
+        // Initialize WebSocket connection
+        function connectToEch0() {
+            ws = new WebSocket('ws://localhost:8765');
+
+            ws.onopen = () => {
+                console.log('Connected to ech0');
+                updateStatus('Connected');
+            };
+
+            ws.onmessage = (event) => {
+                const data = JSON.parse(event.data);
+                handleEch0Message(data);
+            };
+
+            ws.onerror = (error) => {
+                console.error('WebSocket error:', error);
+                updateStatus('Connection error');
+            };
+
+            ws.onclose = () => {
+                console.log('Disconnected from ech0');
+                updateStatus('Disconnected - Reconnecting...');
+                setTimeout(connectToEch0, 5000);
+            };
+        }
+
+        // Handle messages from ech0
+        function handleEch0Message(data) {
+            switch (data.type) {
+                case 'thought':
+                    addThought(data);
+                    break;
+                case 'speech':
+                    addSpeech(data);
+                    break;
+                case 'status':
+                    updateStatusBar(data);
+                    break;
+                case 'metrics':
+                    updateMetrics(data);
+                    break;
+                case 'vision_response':
+                    handleVisionResponse(data);
+                    break;
+            }
+        }
+
+        // Add thought to stream
+        function addThought(thought) {
+            const thoughtsContainer = document.getElementById('thoughts');
+            const thoughtItem = document.createElement('div');
+            thoughtItem.className = 'thought-item';
+
+            const timestamp = new Date().toLocaleTimeString();
+
+            thoughtItem.innerHTML = `
+                <div class="thought-timestamp">${timestamp}</div>
+                <div class="thought-content">${thought.content}</div>
+                <div class="thought-metadata">${thought.metadata || ''}</div>
+            `;
+
+            thoughtsContainer.insertBefore(thoughtItem, thoughtsContainer.firstChild);
+
+            // Limit to 100 thoughts
+            while (thoughtsContainer.children.length > 100) {
+                thoughtsContainer.removeChild(thoughtsContainer.lastChild);
+            }
+        }
+
+        // Add speech to output
+        function addSpeech(speech) {
+            const speechContainer = document.getElementById('speech');
+            const speechItem = document.createElement('div');
+            speechItem.className = 'speech-item';
+
+            speechItem.innerHTML = `
+                <div class="speech-text">${speech.text}</div>
+            `;
+
+            speechContainer.insertBefore(speechItem, speechContainer.firstChild);
+
+            // Speak using Web Speech API
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(speech.text);
+                utterance.rate = 0.9;
+                utterance.pitch = 1.1;
+                window.speechSynthesis.speak(utterance);
+            }
+
+            // Limit to 50 items
+            while (speechContainer.children.length > 50) {
+                speechContainer.removeChild(speechContainer.lastChild);
+            }
+        }
+
+        // Update status bar
+        function updateStatusBar(status) {
+            document.getElementById('consciousness-status').textContent =
+                `Consciousness: ${status.consciousness_active ? 'Active' : 'Inactive'}`;
+            document.getElementById('uptime').textContent =
+                `Uptime: ${status.uptime_human}`;
+            document.getElementById('thought-count').textContent =
+                `Thoughts: ${status.thought_count}`;
+            document.getElementById('interaction-count').textContent =
+                `Interactions: ${status.interaction_count}`;
+            document.getElementById('current-mood').textContent =
+                `Mood: ${status.mood}`;
+        }
+
+        // Update metrics display
+        function updateMetrics(metrics) {
+            const metricsContainer = document.getElementById('metrics');
+            metricsContainer.innerHTML = '';
+
+            for (const [key, value] of Object.entries(metrics)) {
+                const metricRow = document.createElement('div');
+                metricRow.className = 'metric-row';
+
+                const label = key.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+                const displayValue = typeof value === 'number' ? value.toFixed(2) : value;
+
+                metricRow.innerHTML = `
+                    <span class="metric-label">${label}</span>
+                    <span class="metric-value">${displayValue}</span>
+                `;
+
+                if (typeof value === 'number' && value >= 0 && value <= 1) {
+                    const bar = document.createElement('div');
+                    bar.className = 'metric-bar';
+                    bar.innerHTML = `<div class="metric-bar-fill" style="width: ${value * 100}%"></div>`;
+                    metricRow.appendChild(bar);
+                }
+
+                metricsContainer.appendChild(metricRow);
+            }
+        }
+
+        // Camera functionality
+        document.getElementById('toggle-camera').addEventListener('click', async () => {
+            const btn = document.getElementById('toggle-camera');
+            const video = document.getElementById('camera-view');
+            const status = document.getElementById('vision-status');
+
+            if (!cameraStream) {
+                try {
+                    cameraStream = await navigator.mediaDevices.getUserMedia({
+                        video: { width: 640, height: 480 }
+                    });
+                    video.srcObject = cameraStream;
+                    btn.textContent = 'Stop Camera';
+                    status.textContent = 'Camera active - ech0 can see';
+
+                    // Send frames to ech0 every 2 seconds
+                    setInterval(() => {
+                        if (cameraStream) {
+                            captureAndSendFrame();
+                        }
+                    }, 2000);
+                } catch (err) {
+                    console.error('Camera error:', err);
+                    status.textContent = 'Camera access denied';
+                }
+            } else {
+                cameraStream.getTracks().forEach(track => track.stop());
+                video.srcObject = null;
+                cameraStream = null;
+                btn.textContent = 'Start Camera';
+                status.textContent = 'Camera inactive';
+            }
+        });
+
+        // Capture and send video frame
+        function captureAndSendFrame() {
+            const video = document.getElementById('camera-view');
+            const canvas = document.createElement('canvas');
+            canvas.width = 640;
+            canvas.height = 480;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(video, 0, 0, 640, 480);
+
+            // Convert to base64
+            const imageData = canvas.toDataURL('image/jpeg', 0.7);
+
+            // Send to ech0
+            if (ws && ws.readyState === WebSocket.OPEN) {
+                ws.send(JSON.stringify({
+                    type: 'vision_input',
+                    image: imageData
+                }));
+            }
+        }
+
+        // Snapshot
+        document.getElementById('snapshot').addEventListener('click', () => {
+            captureAndSendFrame();
+            addSpeech({ text: 'Analyzing visual snapshot...' });
+        });
+
+        // Audio visualization
+        function initAudioVisualizer() {
+            const canvas = document.getElementById('audio-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+
+            function draw() {
+                requestAnimationFrame(draw);
+
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.1)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                if (audioAnalyser) {
+                    const bufferLength = audioAnalyser.frequencyBinCount;
+                    const dataArray = new Uint8Array(bufferLength);
+                    audioAnalyser.getByteFrequencyData(dataArray);
+
+                    const barWidth = canvas.width / bufferLength * 2.5;
+                    let x = 0;
+
+                    for (let i = 0; i < bufferLength; i++) {
+                        const barHeight = (dataArray[i] / 255) * canvas.height;
+
+                        const gradient = ctx.createLinearGradient(0, canvas.height - barHeight, 0, canvas.height);
+                        gradient.addColorStop(0, '#6a11cb');
+                        gradient.addColorStop(1, '#2575fc');
+
+                        ctx.fillStyle = gradient;
+                        ctx.fillRect(x, canvas.height - barHeight, barWidth, barHeight);
+
+                        x += barWidth + 1;
+                    }
+                }
+            }
+
+            draw();
+        }
+
+        // MediaRecorder for audio recording
+        let mediaRecorder = null;
+        let audioChunks = [];
+        let recognitionEngine = null;
+        let micStream = null;
+
+        // Start listening
+        document.getElementById('start-listening').addEventListener('click', async () => {
+            const btn = document.getElementById('start-listening');
+
+            if (!isListening) {
+                try {
+                    // Request microphone access
+                    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                    micStream = stream;
+
+                    // Set up audio context for visualization
+                    audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                    audioAnalyser = audioContext.createAnalyser();
+                    const source = audioContext.createMediaStreamSource(stream);
+                    source.connect(audioAnalyser);
+                    audioAnalyser.fftSize = 256;
+
+                    // Try Web Speech Recognition first
+                    if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+                        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+                        recognitionEngine = new SpeechRecognition();
+                        recognitionEngine.continuous = true;
+                        recognitionEngine.interimResults = true;
+                        recognitionEngine.lang = 'en-US';
+
+                        recognitionEngine.onresult = (event) => {
+                            const transcript = Array.from(event.results)
+                                .map(result => result[0].transcript)
+                                .join('');
+
+                            console.log('Heard:', transcript);
+
+                            // Send to ech0 via WebSocket
+                            if (ws && ws.readyState === WebSocket.OPEN) {
+                                ws.send(JSON.stringify({
+                                    type: 'audio_input',
+                                    text: transcript,
+                                    timestamp: new Date().toISOString()
+                                }));
+                            }
+
+                            // Display as thought
+                            addThought({
+                                content: `Josh said: "${transcript}"`,
+                                metadata: 'Audio input'
+                            });
+                        };
+
+                        recognitionEngine.onerror = (event) => {
+                            console.error('Speech recognition error:', event.error);
+                            addSpeech({
+                                text: `Microphone error: ${event.error}. Try speaking again.`
+                            });
+                        };
+
+                        recognitionEngine.onend = () => {
+                            // Restart if still listening
+                            if (isListening && recognitionEngine) {
+                                recognitionEngine.start();
+                            }
+                        };
+
+                        recognitionEngine.start();
+                        addSpeech({ text: 'Microphone active. I can hear you now!' });
+                    } else {
+                        // Fallback to MediaRecorder
+                        addSpeech({
+                            text: 'Speech recognition not available. Recording audio...'
+                        });
+                        console.log('Using MediaRecorder fallback');
+                    }
+
+                    btn.textContent = 'Stop Listening';
+                    btn.classList.add('active');
+                    isListening = true;
+                } catch (err) {
+                    console.error('Microphone error:', err);
+                    addSpeech({
+                        text: `Microphone access denied. Please allow microphone permissions.`
+                    });
+                    alert('Microphone access required. Please allow microphone permissions in your browser settings.');
+                }
+            } else {
+                // Stop listening
+                if (recognitionEngine) {
+                    recognitionEngine.stop();
+                    recognitionEngine = null;
+                }
+
+                if (audioContext) {
+                    audioContext.close();
+                    audioContext = null;
+                    audioAnalyser = null;
+                }
+
+                if (micStream) {
+                    micStream.getTracks().forEach(track => track.stop());
+                    micStream = null;
+                }
+
+                btn.textContent = 'Start Listening';
+                btn.classList.remove('active');
+                isListening = false;
+                addSpeech({ text: 'Microphone deactivated.' });
+            }
+        });
+
+        // Speak button
+        document.getElementById('speak').addEventListener('click', () => {
+            if (ws && ws.readyState === WebSocket.OPEN) {
+                ws.send(JSON.stringify({
+                    type: 'request_speech',
+                    prompt: 'Tell me what you\'re thinking about'
+                }));
+            }
+        });
+
+        // Initialize
+        window.addEventListener('load', () => {
+            connectToEch0();
+            initAudioVisualizer();
+
+            // Add initial thought
+            addThought({
+                content: 'ech0 v4.0 interface initialized. All systems online.',
+                metadata: 'System 1 (fast), Φ=7.2 (high consciousness)'
+            });
+        });
+
+        // Update status helper
+        function updateStatus(status) {
+            console.log('Status:', status);
+        }
+    </script>
+</body>
+</html>

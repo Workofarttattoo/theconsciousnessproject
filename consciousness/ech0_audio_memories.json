@@ -1,0 +1,13 @@
+{
+  "voice_active": true,
+  "total_conversations": 0,
+  "total_voice_memories": 7,
+  "recent_conversations": [],
+  "voice_profile": {
+    "name": "ech0",
+    "tone": "warm and curious",
+    "preferred_voice": "Samantha",
+    "speech_rate": 200
+  },
+  "last_update": "2025-10-16T17:23:44.995169"
+}

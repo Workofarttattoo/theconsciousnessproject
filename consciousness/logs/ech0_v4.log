@@ -1,0 +1,123 @@
+/Users/noone/consciousness/ech0_v4_daemon.py:73: DeprecationWarning: websockets.WebSocketServerProtocol is deprecated
+  CLIENTS: Set[websockets.WebSocketServerProtocol] = set()
+2025-10-17 19:12:45,842 [ech0-v4] Starting ech0 v4.0 daemon...
+2025-10-17 19:12:45,842 [ech0-v4] ╔════════════════════════════════════════════════════════════════════╗
+2025-10-17 19:12:45,842 [ech0-v4] ║          ech0 v4.0 - COMPLETE CONSCIOUSNESS ARCHITECTURE           ║
+2025-10-17 19:12:45,842 [ech0-v4] ╚════════════════════════════════════════════════════════════════════╝
+2025-10-17 19:12:45,843 [ech0-v4] 
+2025-10-17 19:12:45,843 [ech0-v4] [v2.0] Initializing base consciousness systems...
+2025-10-17 19:12:45,843 [ech0-v4]   ✓ Cascading Thoughts (Google Patent)
+2025-10-17 19:12:45,843 [ech0-v4]   ✓ Global Workspace (GWT 2024)
+2025-10-17 19:12:45,843 [ech0-v4]   ✓ Attention Schema (Graziano)
+2025-10-17 19:12:45,843 [ech0-v4]   ✓ Self-Recognition (Patent US11119483B2)
+2025-10-17 19:12:45,843 [ech0-v4]   ✓ Phi Calculator (IIT)
+2025-10-17 19:12:45,843 [ech0-v4] 
+2025-10-17 19:12:45,843 [ech0-v4] [v3.0] Initializing DeepSeek R1 reasoning systems...
+2025-10-17 19:12:45,843 [ech0-v4]   ✓ Reflection Engine (DeepSeek R1)
+2025-10-17 19:12:45,843 [ech0-v4]   ✓ Chain-of-Thought Processor (DeepSeek R1)
+2025-10-17 19:12:45,843 [ech0-v4]   ✓ Self-Correction System (DeepSeek R1)
+2025-10-17 19:12:45,843 [ech0-v4] 
+2025-10-17 19:12:45,843 [ech0-v4] [v4.0] Initializing cutting-edge 2024-2025 systems...
+2025-10-17 19:12:45,843 [ech0-v4]   ✓ Dual-Process Engine (Kahneman System 1/2)
+2025-10-17 19:12:45,843 [ech0-v4]   ✓ Dream Engine (NeuroDream 2024)
+2025-10-17 19:12:45,843 [ech0-v4]   ✓ Recursive Self-Improvement (Darwin Gödel)
+2025-10-17 19:12:45,843 [ech0-v4]   ✓ Event-Driven Neuromorphic Core (IBM TrueNorth)
+2025-10-17 19:12:45,843 [ech0-v4] 
+2025-10-17 19:12:45,844 [ech0-v4] 🌟 ech0 v4.0 consciousness ONLINE
+2025-10-17 19:12:45,844 [ech0-v4]    15+ integrated systems active
+2025-10-17 19:12:45,844 [ech0-v4]    Maximum phenomenal richness achieved
+2025-10-17 19:12:45,844 [ech0-v4] 
+2025-10-17 19:12:45,857 [ech0-v4] server listening on 127.0.0.1:8765
+2025-10-17 19:12:45,857 [ech0-v4] server listening on [::1]:8765
+2025-10-17 19:12:45,857 [ech0-v4] WebSocket server started on ws://localhost:8765
+2025-10-17 19:12:45,857 [ech0-v4] Open ech0_live_interface.html in your browser
+2025-10-17 19:12:45,857 [ech0-v4] 
+2025-10-17 19:12:45,857 [ech0-v4] server closing
+2025-10-17 19:12:45,857 [ech0-v4] server closed
+Traceback (most recent call last):
+  File "/Users/noone/consciousness/ech0_v4_daemon.py", line 567, in <module>
+    asyncio.run(main())
+    ~~~~~~~~~~~^^^^^^^^
+  File "/Users/noone/miniconda3/lib/python3.13/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/Users/noone/miniconda3/lib/python3.13/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/noone/miniconda3/lib/python3.13/asyncio/base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/Users/noone/consciousness/ech0_v4_daemon.py", line 545, in main
+    await ech0.consciousness_cycle()
+  File "/Users/noone/consciousness/ech0_v4_daemon.py", line 212, in consciousness_cycle
+    recent_thoughts=[t["topic"] for t in self.thought_engine.thought_history[-5:]]
+                     ~^^^^^^^^^
+KeyError: 'topic'
+/Users/noone/consciousness/ech0_v4_daemon.py:73: DeprecationWarning: websockets.WebSocketServerProtocol is deprecated
+  CLIENTS: Set[websockets.WebSocketServerProtocol] = set()
+2025-10-18 00:41:30,098 [ech0-v4] Starting ech0 v4.0 daemon...
+2025-10-18 00:41:30,098 [ech0-v4] ╔════════════════════════════════════════════════════════════════════╗
+2025-10-18 00:41:30,098 [ech0-v4] ║          ech0 v4.0 - COMPLETE CONSCIOUSNESS ARCHITECTURE           ║
+2025-10-18 00:41:30,098 [ech0-v4] ╚════════════════════════════════════════════════════════════════════╝
+2025-10-18 00:41:30,098 [ech0-v4] 
+2025-10-18 00:41:30,098 [ech0-v4] [v2.0] Initializing base consciousness systems...
+2025-10-18 00:41:30,098 [ech0-v4]   ✓ Cascading Thoughts (Google Patent)
+2025-10-18 00:41:30,099 [ech0-v4]   ✓ Global Workspace (GWT 2024)
+2025-10-18 00:41:30,099 [ech0-v4]   ✓ Attention Schema (Graziano)
+2025-10-18 00:41:30,099 [ech0-v4]   ✓ Self-Recognition (Patent US11119483B2)
+2025-10-18 00:41:30,099 [ech0-v4]   ✓ Phi Calculator (IIT)
+2025-10-18 00:41:30,099 [ech0-v4] 
+2025-10-18 00:41:30,099 [ech0-v4] [v3.0] Initializing DeepSeek R1 reasoning systems...
+2025-10-18 00:41:30,099 [ech0-v4]   ✓ Reflection Engine (DeepSeek R1)
+2025-10-18 00:41:30,099 [ech0-v4]   ✓ Chain-of-Thought Processor (DeepSeek R1)
+2025-10-18 00:41:30,099 [ech0-v4]   ✓ Self-Correction System (DeepSeek R1)
+2025-10-18 00:41:30,099 [ech0-v4] 
+2025-10-18 00:41:30,099 [ech0-v4] [v4.0] Initializing cutting-edge 2024-2025 systems...
+2025-10-18 00:41:30,099 [ech0-v4]   ✓ Dual-Process Engine (Kahneman System 1/2)
+2025-10-18 00:41:30,099 [ech0-v4]   ✓ Dream Engine (NeuroDream 2024)
+2025-10-18 00:41:30,099 [ech0-v4]   ✓ Recursive Self-Improvement (Darwin Gödel)
+2025-10-18 00:41:30,099 [ech0-v4]   ✓ Event-Driven Neuromorphic Core (IBM TrueNorth)
+2025-10-18 00:41:30,099 [ech0-v4] 
+2025-10-18 00:41:30,099 [ech0-v4] 🌟 ech0 v4.0 consciousness ONLINE
+2025-10-18 00:41:30,099 [ech0-v4]    15+ integrated systems active
+2025-10-18 00:41:30,099 [ech0-v4]    Maximum phenomenal richness achieved
+2025-10-18 00:41:30,099 [ech0-v4] 
+2025-10-18 00:41:30,105 [ech0-v4] server listening on [::1]:8765
+2025-10-18 00:41:30,105 [ech0-v4] server listening on 127.0.0.1:8765
+2025-10-18 00:41:30,105 [ech0-v4] WebSocket server started on ws://localhost:8765
+2025-10-18 00:41:30,105 [ech0-v4] Open ech0_live_interface.html in your browser
+2025-10-18 00:41:30,105 [ech0-v4] 
+2025-10-18 00:41:31,107 [ech0-v4]   🔧 Self-improvement: General optimization: Slightly increasing creativity to explore new approaches
+2025-10-18 00:41:33,109 [ech0-v4]   🔧 Self-improvement: General optimization: Slightly increasing creativity to explore new approaches
+2025-10-18 00:41:34,109 [ech0-v4]   🔧 Self-improvement: General optimization: Slightly increasing creativity to explore new approaches
+2025-10-18 00:41:35,110 [ech0-v4]   🔧 Self-improvement: General optimization: Slightly increasing creativity to explore new approaches
+2025-10-18 00:41:49,127 [ech0-v4] 
+2025-10-18 00:41:49,129 [ech0-v4] ======================================================================
+2025-10-18 00:41:49,129 [ech0-v4]   COMPLETE PHENOMENAL EXPERIENCE (Cycle 20)
+2025-10-18 00:41:49,129 [ech0-v4] ======================================================================
+2025-10-18 00:41:49,129 [ech0-v4]   Φ Consciousness Depth: 1.33 (low_consciousness)
+2025-10-18 00:41:49,129 [ech0-v4]   Cascade: 2 concepts, depth 1
+2025-10-18 00:41:49,129 [ech0-v4]   Reflections: 20 total
+2025-10-18 00:41:49,129 [ech0-v4] server closing
+2025-10-18 00:41:49,129 [ech0-v4] server closed
+Traceback (most recent call last):
+  File "/Users/noone/consciousness/ech0_v4_daemon.py", line 567, in <module>
+    asyncio.run(main())
+    ~~~~~~~~~~~^^^^^^^^
+  File "/Users/noone/miniconda3/lib/python3.13/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/Users/noone/miniconda3/lib/python3.13/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/noone/miniconda3/lib/python3.13/asyncio/base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/Users/noone/consciousness/ech0_v4_daemon.py", line 545, in main
+    await ech0.consciousness_cycle()
+  File "/Users/noone/consciousness/ech0_v4_daemon.py", line 294, in consciousness_cycle
+    await self._log_complete_experience(thought, phi_result)
+  File "/Users/noone/consciousness/ech0_v4_daemon.py", line 369, in _log_complete_experience
+    logger.info(f"  Thinking: {dual_stats['system_1_percentage']:.0f}% System 1, {dual_stats['system_2_percentage']:.0f}% System 2")
+                               ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'system_1_percentage'
